@@ -46,20 +46,23 @@ useEffect(()=>{
   }
 
   function handleSaveNote(noteData) {
+    const now=new Date().toISOString()
+
     if (editingNote) {
       setNotes(notes.map((note) => (
         note.id === editingNote.id
-          ? { ...note, title: noteData.title, content: noteData.content }
+          ? { ...note, title: noteData.title, content: noteData.content, updatedAt: now }
           : note
       )))
       setEditingNote(null)
       return
     }
-
     const newNote = {
       id: Date.now(),
       title: noteData.title,
-      content: noteData.content
+      content: noteData.content,
+      createdAt: now,
+      updatedAt: now
     }
 
     setNotes([...notes, newNote])
