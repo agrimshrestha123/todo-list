@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react'
 import NoteForm from './components/NoteForm'
 
 function App() {
+  const [searchTerm, setSearchTerm] = useState('')
   const [editingNote, setEditingNote] = useState(null)
   const [notes, setNotes] = useState(()=>{
     const savedNotes=localStorage.getItem('notes')
@@ -67,15 +68,28 @@ useEffect(()=>{
 
     setNotes([...notes, newNote])
   }
-const sortedNotes = [...notes].sort((a, b) => {
+const filteredNotes = notes.filter((note) =>{
+  const searchText=searchTerm.trim().toLowerCase()
+  const title=note.title.toLowerCase()
+  const content =note.content.toLowerCase()
+  return title.includes(searchText) || content.includes(searchText)
+})
+const sortedNotes = [...filteredNotes].sort((a, b) => {
   const aTime = a.updatedAt ? new Date(a.updatedAt).getTime() : 0
   const bTime = b.updatedAt ? new Date(b.updatedAt).getTime() : 0
 
   return bTime - aTime
 })
+
   return (
     <main className="app">
       <h1>My Notes App</h1>
+        <input
+          type="search"
+          placeholder="Search notes..."
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+        />  
       <NoteForm
         onSaveNote={handleSaveNote}
         onCancelEdit={handleCancelEdit}
@@ -84,6 +98,7 @@ const sortedNotes = [...notes].sort((a, b) => {
       />
       {editingNote && <p>Editing: {editingNote.title}</p>}
       <NotesList
+        isSearching={searchTerm.trim().length > 0}
         notes={sortedNotes}
         onDeleteNote={handleDeleteNote}
         onEditNote={handleEditNote}

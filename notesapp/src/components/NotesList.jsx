@@ -1,8 +1,12 @@
 import NoteCard from './NoteCard'
 
-const NotesList = ({notes, onDeleteNote, onEditNote}) => {
+const NotesList = ({notes, onDeleteNote, onEditNote, isSearching}) => {
   if(notes.length === 0){
-    return <p className='empty-state'>No notes yet. Add a note to get started!</p>
+    return(
+      <p className='empty-state'>
+        {isSearching ? 'No matching notes found.' : 'No notes yet. Add a note to get started!'}
+      </p>
+    )
   }
   return (
     <section className='notes-list'>

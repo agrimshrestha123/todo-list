@@ -6,12 +6,14 @@ const formattedUpdatedAt= note.updatedAt ? new Date(note.updatedAt).toLocaleStri
         <h2>{note.title}</h2>
         <p>{note.content}</p>
         <p className="note-meta">Last updated: {formattedUpdatedAt}</p>
-        <button type="button" onClick={()=> onDeleteNote(note.id)}>
+        <div className="note-actions">
+          <button type="button" onClick={()=> onDeleteNote(note.id)}>
             Delete
-        </button>
-        <button type="button" onClick={()=> onEditNote(note)}>
+          </button>
+          <button type="button" onClick={()=> onEditNote(note)}>
             Edit
-        </button>
+          </button>
+        </div>
     </article>
   )
 }
