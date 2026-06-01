@@ -67,7 +67,12 @@ useEffect(()=>{
 
     setNotes([...notes, newNote])
   }
+const sortedNotes = [...notes].sort((a, b) => {
+  const aTime = a.updatedAt ? new Date(a.updatedAt).getTime() : 0
+  const bTime = b.updatedAt ? new Date(b.updatedAt).getTime() : 0
 
+  return bTime - aTime
+})
   return (
     <main className="app">
       <h1>My Notes App</h1>
@@ -79,7 +84,7 @@ useEffect(()=>{
       />
       {editingNote && <p>Editing: {editingNote.title}</p>}
       <NotesList
-        notes={notes}
+        notes={sortedNotes}
         onDeleteNote={handleDeleteNote}
         onEditNote={handleEditNote}
       />
